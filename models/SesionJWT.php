@@ -6,10 +6,10 @@
     echo $nuevoHash; 
 
 */
-require_once '../config/EnvConfig.php';
-require_once '../config/JwtConfig.php';
-require_once '../database/Conexion.php';
-require_once '../vendor/autoload.php';
+require_once __DIR__ . '/../Config/EnvConfig.php';
+require_once __DIR__ . '/../Config/JwtConfig.php';
+require_once __DIR__ . '/../database/Conexion.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
@@ -36,6 +36,8 @@ class SesionJWT extends Conexion {
             $stmt->execute();
 
             $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            // var_dump($usuario);
 
             if (!$usuario) 
                 return ['status' => 'NE']; // No existe
@@ -160,3 +162,9 @@ class SesionJWT extends Conexion {
     }
 
 }
+
+    $test = new SesionJWT();
+    $test->setEmail('juan@example.com');
+    $test->setClave('123456');
+
+    $test->iniciarSesionJWT();

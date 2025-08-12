@@ -1,7 +1,7 @@
 <?php
 try {
-    require_once '../models/SesionJWT.php';
-    require_once '../resources/util/functions/Helper.class.php';
+    require_once __DIR__ . '/../models/SesionJWT.php';
+    require_once __DIR__ . '/../resources/util/functions/Helper.class.php';
 
     // Evitar que el navegador almacene en caché la página tras logout
     header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
@@ -10,6 +10,8 @@ try {
     header("Location: ../views/MenuPrincipalView.php?success=login_exitoso");
     $email = filter_input(INPUT_POST, 'loginEmail', FILTER_SANITIZE_EMAIL);
     $clave = trim($_POST['loginPassword'] ?? '');
+
+    var_dump(password_hash('123456', PASSWORD_BCRYPT));
 
     if (empty($email) || empty($clave)) {
         header("Location: ../views/login-v2.php?error=campos_vacios");
@@ -48,6 +50,6 @@ try {
 
 } catch (Exception $exc) {
     error_log($exc->getMessage());
-    header("Location: ../views/login-v2.php?error=token_error");
+    // header("Location: ../views/login-v2.php?error=token_error");
     exit;
 }

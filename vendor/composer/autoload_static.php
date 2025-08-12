@@ -30,6 +30,7 @@ class ComposerStaticInite875ae8441d070d7dda5f4b47a2117aa
         'F' => 
         array (
             'Firebase\\JWT\\' => 13,
+            'FaisanesMarket\\Models\\' => 22,
         ),
         'D' => 
         array (
@@ -61,6 +62,10 @@ class ComposerStaticInite875ae8441d070d7dda5f4b47a2117aa
         'Firebase\\JWT\\' => 
         array (
             0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
+        ),
+        'FaisanesMarket\\Models\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/models',
         ),
         'Dotenv\\' => 
         array (
